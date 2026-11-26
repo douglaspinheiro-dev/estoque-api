@@ -1,3 +1,7 @@
+// adicionar process.env.senhaAdmin no arquivo .env para alterar a senha do admin
+
+
+
 export async function seed(knex) {
   // Deletes ALL existing entries
   await knex('usuarios').del()
