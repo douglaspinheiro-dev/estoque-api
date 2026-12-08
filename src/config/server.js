@@ -1,7 +1,7 @@
 import express, { json, urlencoded } from 'express';
 const app = express();
 
-import {loggerMiddleware} from '../middleware/index.js'
+import {loggerMiddleware, errorMiddleware } from '../middleware/index.js'
 
 // importando as rotas
 import routes from '../routes/index.js'
@@ -17,5 +17,7 @@ app.use(urlencoded({ extended: true }));
 app.use('/api', routes)
 
 app.use(loggerMiddleware)
+
+app.use(errorMiddleware)
 
 export default app;
