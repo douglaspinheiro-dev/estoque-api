@@ -36,8 +36,8 @@ class ProdutoController {
         })
     }
 
-    static listar(req,res) {
-        let produto = new ProdutoModel({id: null, nome: null, preco: null})
+    static listar(req,res, next) {
+        let produto = new ProdutoModel()
         produto.listar()        
             .then(produtos => {
                 res.status(200).json({
@@ -45,13 +45,8 @@ class ProdutoController {
                     "codigo": 200,
                     "mensagem": "Lista de produtos",
                     "produtos": produtos
-
                 })
-            })
-
-        
+            }).catch(err => next(err))
     }
-
 }
-
 export default ProdutoController
