@@ -31,6 +31,11 @@ class UsuarioModel {
             .select('id','nome','email')
             .where({id: this.id})
     }
+
+    buscarPorEmail(){
+        return db('usuarios')       
+            .where({email: this.email}).first();
+    }
 }
 export default UsuarioModel
 

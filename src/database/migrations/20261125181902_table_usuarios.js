@@ -3,7 +3,7 @@ export function up(knex) {
         table.increments();
         table.string('nome',50);
         table.string('login',20);
-        table.string('senha',100);
+        table.string('senha',255);
         table.string('email',50);
         table.timestamps();
     });
